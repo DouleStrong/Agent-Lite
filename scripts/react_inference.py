@@ -27,7 +27,6 @@ def react_inference_api(query: str, prompt_template: str) -> dict:
     
     print(f"\n=== 开始处理查询 ===")
     print(f"查询：{query}")
-    print(f"Prompt: {prompt}")
     
     # 调用 API（使用 ReAct 格式，不传递 tools 参数）
     print(f"\n--- 调用 Qwen API ---")

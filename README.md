@@ -9,7 +9,7 @@
 | qwen-plus | Zero-shot | 93.33% | 73.33% | 73.33% |
 | qwen-plus | Few-shot | **100.00%** | **86.67%** | **86.67%** |
 
-## 快速开始
+## 🚀 快速开始
 
 ```bash
 git clone https://github.com/DouleStrong/Agent-Lite.git
@@ -21,3 +21,15 @@ echo "DASHSCOPE_API_KEY=sk-xxxxx" &gt; .env
 
 # 运行评测
 python scripts/react_inference_api.py
+
+# API 服务
+
+## 启动服务
+python app/fastapi_server.py
+
+## 调用接口
+curl -X POST "http://localhost:8000/chat" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "北京天气？"}'
+
+![alt text](image.png)
