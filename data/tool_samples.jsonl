@@ -1,0 +1,15 @@
+{"query": "北京今天天气怎么样？", "expected_tool": "weather", "expected_param": "北京"}
+{"query": "123乘以456等于多少？", "expected_tool": "calculator", "expected_param": "123*456"}
+{"query": "介绍一下爱因斯坦", "expected_tool": "wikipedia", "expected_param": "爱因斯坦"}
+{"query": "上海明天的气温？", "expected_tool": "weather", "expected_param": "上海"}
+{"query": "计算 789 除以 3", "expected_tool": "calculator", "expected_param": "789/3"}
+{"query": "牛顿有哪些成就？", "expected_tool": "wikipedia", "expected_param": "牛顿"}
+{"query": "广州现在下雨吗？", "expected_tool": "weather", "expected_param": "广州"}
+{"query": "(23+45)*2 等于几", "expected_tool": "calculator", "expected_param": "(23+45)*2"}
+{"query": "什么是人工智能", "expected_tool": "wikipedia", "expected_param": "人工智能"}
+{"query": "深圳今天适合出门吗", "expected_tool": "weather", "expected_param": "深圳"}
+{"query": "100的平方根", "expected_tool": "calculator", "expected_param": "100**0.5"}
+{"query": "介绍一下Python语言", "expected_tool": "wikipedia", "expected_param": "Python"}
+{"query": "杭州天气预报", "expected_tool": "weather", "expected_param": "杭州"}
+{"query": "3.14*25", "expected_tool": "calculator", "expected_param": "3.14*25"}
+{"query": "什么是量子计算", "expected_tool": "wikipedia", "expected_param": "量子计算"}

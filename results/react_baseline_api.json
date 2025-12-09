@@ -1,0 +1,217 @@
+{
+  "tool_accuracy": 1.0,
+  "param_accuracy": 0.9333333333333333,
+  "overall_success": 0.9333333333333333,
+  "results": [
+    {
+      "query": "北京今天天气怎么样？",
+      "expected": {
+        "tool": "weather",
+        "param": "北京"
+      },
+      "predicted": {
+        "tool": "weather",
+        "param": "北京"
+      },
+      "tool_match": true,
+      "param_match": true,
+      "observation": "北京天气：Sunny +6°C"
+    },
+    {
+      "query": "123乘以456等于多少？",
+      "expected": {
+        "tool": "calculator",
+        "param": "123*456"
+      },
+      "predicted": {
+        "tool": "calculator",
+        "param": "123*456"
+      },
+      "tool_match": true,
+      "param_match": true,
+      "observation": "计算结果：56088"
+    },
+    {
+      "query": "介绍一下爱因斯坦",
+      "expected": {
+        "tool": "wikipedia",
+        "param": "爱因斯坦"
+      },
+      "predicted": {
+        "tool": "wikipedia",
+        "param": "爱因斯坦"
+      },
+      "tool_match": true,
+      "param_match": true,
+      "observation": "爱因斯坦：知名物理学家，相对论创立者。"
+    },
+    {
+      "query": "上海明天的气温？",
+      "expected": {
+        "tool": "weather",
+        "param": "上海"
+      },
+      "predicted": {
+        "tool": "weather",
+        "param": "上海"
+      },
+      "tool_match": true,
+      "param_match": true,
+      "observation": "上海天气：Sunny +15°C"
+    },
+    {
+      "query": "计算 789 除以 3",
+      "expected": {
+        "tool": "calculator",
+        "param": "789/3"
+      },
+      "predicted": {
+        "tool": "calculator",
+        "param": "789/3"
+      },
+      "tool_match": true,
+      "param_match": true,
+      "observation": "计算结果：263.0"
+    },
+    {
+      "query": "牛顿有哪些成就？",
+      "expected": {
+        "tool": "wikipedia",
+        "param": "牛顿"
+      },
+      "predicted": {
+        "tool": "wikipedia",
+        "param": "牛顿"
+      },
+      "tool_match": true,
+      "param_match": true,
+      "observation": "牛顿：知名物理学家，相对论创立者。"
+    },
+    {
+      "query": "广州现在下雨吗？",
+      "expected": {
+        "tool": "weather",
+        "param": "广州"
+      },
+      "predicted": {
+        "tool": "weather",
+        "param": "广州"
+      },
+      "tool_match": true,
+      "param_match": true,
+      "observation": "广州天气：Sunny +26°C"
+    },
+    {
+      "query": "(23+45)*2 等于几",
+      "expected": {
+        "tool": "calculator",
+        "param": "(23+45)*2"
+      },
+      "predicted": {
+        "tool": "calculator",
+        "param": "(23+45)*2"
+      },
+      "tool_match": true,
+      "param_match": true,
+      "observation": "计算结果：136"
+    },
+    {
+      "query": "什么是人工智能",
+      "expected": {
+        "tool": "wikipedia",
+        "param": "人工智能"
+      },
+      "predicted": {
+        "tool": "wikipedia",
+        "param": "人工智能"
+      },
+      "tool_match": true,
+      "param_match": true,
+      "observation": "人工智能：知名物理学家，相对论创立者。"
+    },
+    {
+      "query": "深圳今天适合出门吗",
+      "expected": {
+        "tool": "weather",
+        "param": "深圳"
+      },
+      "predicted": {
+        "tool": "weather",
+        "param": "深圳"
+      },
+      "tool_match": true,
+      "param_match": true,
+      "observation": "深圳天气：Sunny +24°C"
+    },
+    {
+      "query": "100的平方根",
+      "expected": {
+        "tool": "calculator",
+        "param": "100**0.5"
+      },
+      "predicted": {
+        "tool": "calculator",
+        "param": "sqrt(100)"
+      },
+      "tool_match": true,
+      "param_match": false,
+      "observation": "错误：表达式包含非法字符"
+    },
+    {
+      "query": "介绍一下Python语言",
+      "expected": {
+        "tool": "wikipedia",
+        "param": "Python"
+      },
+      "predicted": {
+        "tool": "wikipedia",
+        "param": "Python"
+      },
+      "tool_match": true,
+      "param_match": true,
+      "observation": "Python：知名物理学家，相对论创立者。"
+    },
+    {
+      "query": "杭州天气预报",
+      "expected": {
+        "tool": "weather",
+        "param": "杭州"
+      },
+      "predicted": {
+        "tool": "weather",
+        "param": "杭州"
+      },
+      "tool_match": true,
+      "param_match": true,
+      "observation": "杭州天气：Sunny +15°C"
+    },
+    {
+      "query": "3.14*25",
+      "expected": {
+        "tool": "calculator",
+        "param": "3.14*25"
+      },
+      "predicted": {
+        "tool": "calculator",
+        "param": "3.14*25"
+      },
+      "tool_match": true,
+      "param_match": true,
+      "observation": "计算结果：78.5"
+    },
+    {
+      "query": "什么是量子计算",
+      "expected": {
+        "tool": "wikipedia",
+        "param": "量子计算"
+      },
+      "predicted": {
+        "tool": "wikipedia",
+        "param": "量子计算"
+      },
+      "tool_match": true,
+      "param_match": true,
+      "observation": "量子计算：知名物理学家，相对论创立者。"
+    }
+  ]
+}
