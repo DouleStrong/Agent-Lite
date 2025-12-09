@@ -1,7 +1,7 @@
 {
-  "tool_accuracy": 1.0,
-  "param_accuracy": 0.9333333333333333,
-  "overall_success": 0.9333333333333333,
+  "tool_accuracy": 0.9333333333333333,
+  "param_accuracy": 0.7333333333333333,
+  "overall_success": 0.7333333333333333,
   "results": [
     {
       "query": "北京今天天气怎么样？",
@@ -25,10 +25,10 @@
       },
       "predicted": {
         "tool": "calculator",
-        "param": "123*456"
+        "param": "123 * 456"
       },
       "tool_match": true,
-      "param_match": true,
+      "param_match": false,
       "observation": "计算结果：56088"
     },
     {
@@ -43,7 +43,7 @@
       },
       "tool_match": true,
       "param_match": true,
-      "observation": "爱因斯坦：知名物理学家，相对论创立者。"
+      "observation": "网络连接失败，无法访问维基百科API"
     },
     {
       "query": "上海明天的气温？",
@@ -67,10 +67,10 @@
       },
       "predicted": {
         "tool": "calculator",
-        "param": "789/3"
+        "param": "789 / 3"
       },
       "tool_match": true,
-      "param_match": true,
+      "param_match": false,
       "observation": "计算结果：263.0"
     },
     {
@@ -85,7 +85,7 @@
       },
       "tool_match": true,
       "param_match": true,
-      "observation": "牛顿：知名物理学家，相对论创立者。"
+      "observation": "网络连接失败，无法访问维基百科API"
     },
     {
       "query": "广州现在下雨吗？",
@@ -127,7 +127,7 @@
       },
       "tool_match": true,
       "param_match": true,
-      "observation": "人工智能：知名物理学家，相对论创立者。"
+      "observation": "网络连接失败，无法访问维基百科API"
     },
     {
       "query": "深圳今天适合出门吗",
@@ -141,7 +141,7 @@
       },
       "tool_match": true,
       "param_match": true,
-      "observation": "深圳天气：Sunny +24°C"
+      "observation": "深圳天气：晴 20°C"
     },
     {
       "query": "100的平方根",
@@ -164,12 +164,12 @@
         "param": "Python"
       },
       "predicted": {
-        "tool": "wikipedia",
-        "param": "Python"
+        "tool": "none",
+        "param": ""
       },
-      "tool_match": true,
-      "param_match": true,
-      "observation": "Python：知名物理学家，相对论创立者。"
+      "tool_match": false,
+      "param_match": false,
+      "observation": ""
     },
     {
       "query": "杭州天气预报",
@@ -183,7 +183,7 @@
       },
       "tool_match": true,
       "param_match": true,
-      "observation": "杭州天气：Sunny +15°C"
+      "observation": "杭州天气：晴 20°C"
     },
     {
       "query": "3.14*25",
@@ -211,7 +211,7 @@
       },
       "tool_match": true,
       "param_match": true,
-      "observation": "量子计算：知名物理学家，相对论创立者。"
+      "observation": "网络连接失败，无法访问维基百科API"
     }
   ]
 }

@@ -22,68 +22,85 @@ client = OpenAI(
 from tools.api import weather, calculator, wikipedia, tools, TOOL_MAP
 
 def react_inference_api(query: str, prompt_template: str) -> dict:
-    """调用 Qwen API 进行工具调用推理"""
+    """调用 Qwen API 进行工具调用推理（ReAct 格式）"""
     prompt = prompt_template.format(query=query)
     
     print(f"\n=== 开始处理查询 ===")
     print(f"查询：{query}")
-    print(f"使用的 Prompt：{prompt}")
+    print(f"Prompt: {prompt}")
     
-    # 调用 API（使用工具调用格式）
+    # 调用 API（使用 ReAct 格式，不传递 tools 参数）
     print(f"\n--- 调用 Qwen API ---")
     response = client.chat.completions.create(
-        model="qwen-plus",  # 使用支持工具调用的模型
+        model="qwen-plus",  # 使用支持中文的模型
         messages=[{"role": "user", "content": prompt}],
-        tools=tools,  # 传递工具定义
-        tool_choice="auto",  # 让模型自动选择是否调用工具
         temperature=0.1,
         max_tokens=500
     )
     
     # 提取生成内容
     message = response.choices[0].message
-    print(f"API 返回的消息：{message}")
+    full_text = message.content
+    print(f"API 返回的消息：{full_text}")
     
-    # 解析工具调用
+    # 解析工具调用（ReAct 格式）
     tool_name = "none"
     param = ""
     observation = ""
     
-    if message.tool_calls:
-        # 模型选择了调用工具
-        tool_call = message.tool_calls[0]
-        tool_name = tool_call.function.name
-        print(f"\n--- 模型选择调用工具 ---")
-        print(f"工具名称：{tool_name}")
-        print(f"工具参数：{tool_call.function.arguments}")
+    # 从 ReAct 格式中提取工具调用信息
+    lines = full_text.strip().split('\n')
+    
+    # 查找动作行
+    action_line = None
+    for line in lines:
+        if line.strip().startswith("动作："):
+            action_line = line.strip()
+            break
+    
+    if action_line:
+        # 解析动作行
+        print(f"\n--- 从 ReAct 格式中提取工具调用 ---")
+        print(f"动作行：{action_line}")
         
-        # 解析参数
-        if tool_name in TOOL_MAP:
-            try:
-                args = json.loads(tool_call.function.arguments)
-                print(f"解析后的参数：{args}")
-                # 根据工具名称传递相应参数
-                if tool_name == "weather":
-                    param = args.get("city", "")
+        # 提取工具名称和参数
+        # 格式：动作：工具名(参数)
+        try:
+            # 移除 "动作：" 前缀
+            action_content = action_line.replace("动作：", "").strip()
+            
+            # 提取工具名和参数
+            # 找到第一个 '(' 和最后一个 ')'
+            open_paren = action_content.find('(')
+            close_paren = action_content.rfind(')')
+            
+            if open_paren != -1 and close_paren != -1:
+                tool_name = action_content[:open_paren].strip()
+                param = action_content[open_paren+1:close_paren].strip()
+                
+                print(f"工具名称：{tool_name}")
+                print(f"工具参数：{param}")
+                
+                # 执行工具
+                if tool_name in TOOL_MAP:
                     print(f"执行工具：{tool_name}({param})")
-                    observation = TOOL_MAP[tool_name](param)
-                elif tool_name == "calculator":
-                    param = args.get("expr", "")
-                    print(f"执行工具：{tool_name}({param})")
-                    observation = TOOL_MAP[tool_name](param)
-                elif tool_name == "wikipedia":
-                    param = args.get("keyword", "")
-                    print(f"执行工具：{tool_name}({param})")
-                    observation = TOOL_MAP[tool_name](param)
-                print(f"工具执行结果：{observation}")
-            except json.JSONDecodeError as e:
-                observation = f"参数解析错误：{str(e)}"
-                print(f"参数解析错误：{str(e)}")
+                    if tool_name == "weather":
+                        observation = TOOL_MAP[tool_name](param)
+                    elif tool_name == "calculator":
+                        observation = TOOL_MAP[tool_name](param)
+                    elif tool_name == "wikipedia":
+                        observation = TOOL_MAP[tool_name](param)
+                    print(f"工具执行结果：{observation}")
+                else:
+                    print(f"未知工具：{tool_name}")
+            else:
+                print(f"无效的动作格式：{action_content}")
+        except Exception as e:
+            print(f"解析工具调用时出错：{str(e)}")
     else:
-        # 模型直接回答了问题
-        print(f"\n--- 模型直接回答 ---")
-        print(f"回答内容：{message.content}")
-        full_text = message.content
+        # 模型直接回答了问题或没有明确的动作行
+        print(f"\n--- 未检测到工具调用 ---")
+        print(f"回答内容：{full_text}")
     
     print(f"\n=== 处理完成 ===")
     
